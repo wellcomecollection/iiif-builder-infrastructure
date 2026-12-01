@@ -9,7 +9,6 @@ locals {
   common_tags = {
     "Environment" = local.environment
     "Terraform"   = true
-    "Name"        = local.full_name
     "Project"     = local.name
   }
 

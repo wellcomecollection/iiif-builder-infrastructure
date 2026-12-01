@@ -1,7 +1,30 @@
 provider "aws" {
+  alias  = "ecs"
   region = var.region
 
   profile = "wcdev"
+
+  default_tags {
+    tags = merge(local.common_tags, local.ecs_tags)
+  }
+}
+
+# client-provided role cannot tag S3 buckets, so buckets use this provider without default_tags
+provider "aws" {
+  alias  = "untagged"
+  region = var.region
+
+  profile = "wcdev"
+}
+
+provider "aws" {
+  region = var.region
+
+  profile = "wcdev"
+
+  default_tags {
+    tags = local.common_tags
+  }
 }
 
 provider "aws" {
@@ -40,7 +63,7 @@ provider "aws" {
 
 
 terraform {
-  required_version = ">= 1.8"
+  required_version = ">= 1.16"
 
   backend "s3" {
     bucket = "dlcs-remote-state"

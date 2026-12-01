@@ -9,8 +9,13 @@ locals {
   common_tags = {
     "Environment" = local.environment
     "Terraform"   = true
-    "Name"        = local.full_name
     "Project"     = local.name
+  }
+
+  # ECS services and task definitions must carry this tag; the upstream task_definition module
+  # hard-codes tags = {}, so it is applied via default_tags on the aws.ecs provider
+  ecs_tags = {
+    "github.com/project-slug" = "wellcomecollection/iiif-builder"
   }
 
   account_id = data.aws_caller_identity.current.account_id

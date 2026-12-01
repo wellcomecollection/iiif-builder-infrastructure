@@ -2,10 +2,14 @@ provider "aws" {
   region = var.region
 
   profile = "wcdev"
+
+  default_tags {
+    tags = local.common_tags
+  }
 }
 
 terraform {
-  required_version = ">= 1.8"
+  required_version = ">= 1.16"
 
   backend "s3" {
     bucket = "dlcs-remote-state"

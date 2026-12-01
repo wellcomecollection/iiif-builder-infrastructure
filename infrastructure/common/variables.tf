@@ -7,7 +7,6 @@ locals {
 
   common_tags = {
     Terraform = true
-    Name      = "iiif-builder",
     Project   = "iiif-builder"
   }
 }
