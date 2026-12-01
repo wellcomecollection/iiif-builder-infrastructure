@@ -2,6 +2,10 @@
 module "job_processor" {
   source = "../modules/ecs/private"
 
+  providers = {
+    aws = aws.ecs
+  }
+
   name        = "job-processor"
   environment = local.environment
   vpc_id      = data.terraform_remote_state.platform_infra.outputs.digirati_vpc_id
@@ -71,6 +75,10 @@ resource "aws_iam_role_policy" "jobprocessor_readwrite_presentation_bucket" {
 # dlcsjobprocessor, staging hosted pointing at Prod storage
 module "job_processor_stageprod" {
   source = "../modules/ecs/private"
+
+  providers = {
+    aws = aws.ecs
+  }
 
   name        = "job-processor"
   environment = local.environment_alt

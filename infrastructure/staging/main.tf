@@ -29,5 +29,5 @@ module "rds" {
 
 resource "aws_ecs_cluster" "iiif_builder" {
   name = local.full_name
-  tags = local.common_tags
+  tags = { Name = local.full_name }
 }

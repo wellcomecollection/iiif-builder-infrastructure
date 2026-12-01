@@ -2,6 +2,10 @@
 module "iiif_builder_text" {
   source = "../modules/ecs/web"
 
+  providers = {
+    aws = aws.ecs
+  }
+
   name        = "iiif-builder-text"
   environment = local.environment
   vpc_id      = data.terraform_remote_state.platform_infra.outputs.digirati_vpc_id

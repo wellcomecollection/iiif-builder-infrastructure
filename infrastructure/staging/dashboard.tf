@@ -2,6 +2,10 @@
 module "dashboard" {
   source = "../modules/ecs/web"
 
+  providers = {
+    aws = aws.ecs
+  }
+
   name        = "iiif-builder-dashboard"
   environment = local.environment
   vpc_id      = data.terraform_remote_state.platform_infra.outputs.digirati_vpc_id
@@ -120,6 +124,10 @@ resource "aws_iam_role_policy" "dashboard_write_to_digitised_notifications_stagi
 # dashboard, staging hosted pointing at Prod storage
 module "dashboard_stageprod" {
   source = "../modules/ecs/web"
+
+  providers = {
+    aws = aws.ecs
+  }
 
   name        = "iiif-builder-dashboard"
   environment = local.environment_alt

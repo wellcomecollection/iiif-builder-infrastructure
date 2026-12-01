@@ -30,7 +30,8 @@ data "aws_iam_policy_document" "wellcomecollection_storage_staging_bucket_read" 
 
 # Storage Maps
 resource "aws_s3_bucket" "storagemaps" {
-  bucket = "wellcomecollection-stage-iiif-storagemaps"
+  provider = aws.untagged
+  bucket   = "wellcomecollection-stage-iiif-storagemaps"
 }
 
 data "aws_iam_policy_document" "storagemaps_readwrite" {
@@ -63,7 +64,8 @@ data "aws_iam_policy_document" "storagemaps_read" {
 }
 
 resource "aws_s3_bucket" "storagemaps_test" {
-  bucket = "wellcomecollection-test-iiif-storagemaps"
+  provider = aws.untagged
+  bucket   = "wellcomecollection-test-iiif-storagemaps"
 }
 
 data "aws_iam_policy_document" "storagemaps_test_readwrite" {
@@ -97,7 +99,8 @@ data "aws_iam_policy_document" "storagemaps_test_read" {
 
 # Presentation
 resource "aws_s3_bucket" "presentation" {
-  bucket = "wellcomecollection-stage-iiif-presentation"
+  provider = aws.untagged
+  bucket   = "wellcomecollection-stage-iiif-presentation"
 }
 
 data "aws_iam_policy_document" "presentation_readwrite" {
@@ -130,7 +133,8 @@ data "aws_iam_policy_document" "presentation_read" {
 }
 
 resource "aws_s3_bucket" "presentation_test" {
-  bucket = "wellcomecollection-test-iiif-presentation"
+  provider = aws.untagged
+  bucket   = "wellcomecollection-test-iiif-presentation"
 }
 
 data "aws_iam_policy_document" "presentation_test_readwrite" {
@@ -164,7 +168,8 @@ data "aws_iam_policy_document" "presentation_test_read" {
 
 # Text
 resource "aws_s3_bucket" "text" {
-  bucket = "wellcomecollection-stage-iiif-text"
+  provider = aws.untagged
+  bucket   = "wellcomecollection-stage-iiif-text"
 }
 
 data "aws_iam_policy_document" "text_readwrite" {
@@ -197,7 +202,8 @@ data "aws_iam_policy_document" "text_read" {
 }
 
 resource "aws_s3_bucket" "text_test" {
-  bucket = "wellcomecollection-test-iiif-text"
+  provider = aws.untagged
+  bucket   = "wellcomecollection-test-iiif-text"
 }
 
 data "aws_iam_policy_document" "text_test_readwrite" {
@@ -231,7 +237,8 @@ data "aws_iam_policy_document" "text_test_read" {
 
 # Annotations - per manifest anno lists
 resource "aws_s3_bucket" "annotations" {
-  bucket = "wellcomecollection-stage-iiif-annotations"
+  provider = aws.untagged
+  bucket   = "wellcomecollection-stage-iiif-annotations"
 }
 
 data "aws_iam_policy_document" "annotations_readwrite" {
@@ -264,7 +271,8 @@ data "aws_iam_policy_document" "annotations_read" {
 }
 
 resource "aws_s3_bucket" "annotations_test" {
-  bucket = "wellcomecollection-test-iiif-annotations"
+  provider = aws.untagged
+  bucket   = "wellcomecollection-test-iiif-annotations"
 }
 
 data "aws_iam_policy_document" "annotations_test_readwrite" {

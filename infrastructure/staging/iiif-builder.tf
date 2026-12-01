@@ -2,6 +2,10 @@
 module "iiif_builder" {
   source = "../modules/ecs/web"
 
+  providers = {
+    aws = aws.ecs
+  }
+
   name        = "iiif-builder"
   environment = local.environment
   vpc_id      = data.terraform_remote_state.platform_infra.outputs.digirati_vpc_id
@@ -94,6 +98,10 @@ resource "aws_iam_role_policy" "iiifbuilder_read_anno_bucket" {
 # IIIF-Builder, staging hosted pointing at Prod storage
 module "iiif_builder_stageprod" {
   source = "../modules/ecs/web"
+
+  providers = {
+    aws = aws.ecs
+  }
 
   name        = "iiif-builder"
   environment = local.environment_alt
